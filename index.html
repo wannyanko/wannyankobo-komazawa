@@ -71,6 +71,9 @@ header{
 nav ul{display:flex;gap:1.3rem;list-style:none}
 nav a{text-decoration:none;font-size:.9rem;font-weight:500}
 nav a:hover{color:var(--orange)}
+nav a,.logo{white-space:nowrap}
+/* 項目が8つになっても、ハンバーガーに切り替わる直前の幅で折り返さないよう詰める */
+@media (min-width:761px) and (max-width:900px){ nav ul{gap:.75rem} nav a{font-size:.8rem} }
 /* hamburger button（PCでは非表示） */
 .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:.4rem;width:44px;height:44px;align-items:center;justify-content:center}
 .nav-toggle span{display:block;position:relative;width:24px;height:2px;background:var(--sumi);transition:background .2s}
@@ -382,6 +385,28 @@ main{background:var(--kinari)}
 footer{background:var(--kinari);text-align:center;font-size:.8rem;padding:1.5rem 1.2rem 6rem;opacity:.75}
 footer a{margin:0 .5rem}
 
+/* faq（よくあるご質問／折りたたみは details.fold を流用） */
+.faq-outer{max-width:720px;border-color:rgba(237,80,40,.3)}
+.faq-outer>summary{font-size:.95rem}
+.faq-list{padding:0 1.2rem 1.2rem}
+/* 内側の質問は枠を外し、区切り線で並べる（白いカードの入れ子を避ける） */
+.faq-list details.fold{margin-top:0;border:0;border-radius:0;border-top:1px solid rgba(237,80,40,.14)}
+.faq-list details.fold:first-child{border-top:0}
+.faq-list details.fold>summary{color:var(--sumi);padding:.85rem 0}
+.faq-list details.fold[open]>summary{border-bottom:0}
+.faq-list .fold-body{padding:0 0 1rem}
+.faq-q{display:flex;gap:.7rem;align-items:baseline;line-height:1.7}
+.faq-q b,.faq-a-mark{font-family:'Kiwi Maru',serif;color:var(--orange);font-weight:500;flex-shrink:0}
+.faq-a{display:flex;gap:.7rem;align-items:baseline}
+.faq-a-body p{margin-bottom:.6rem}
+.faq-a-body p:last-child{margin-bottom:0}
+.faq-a-body ul{margin:.2rem 0 .6rem}
+.faq-a-body ul:last-child{margin-bottom:0}
+.faq-a-body li::before{content:"・";font-size:.9rem;color:var(--orange)}
+.faq-a-body a{color:var(--orange-d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.faq-more{margin-top:.6rem;padding-top:1rem;border-top:1px solid rgba(237,80,40,.14);font-size:.88rem;line-height:1.8}
+.faq-more a{color:var(--orange-d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
 /* news */
 /* availability */
 .avail-wrap{max-width:720px}
@@ -466,6 +491,7 @@ footer a{margin:0 .5rem}
         <li><a href="#concept">コンセプト</a></li>
         <li><a href="#price">料金</a></li>
         <li><a href="#flow">ご利用の流れ</a></li>
+        <li><a href="#faq">Q&amp;A</a></li>
         <li><a href="#availability">予約空き状況</a></li>
         <li><a href="#news">お知らせ</a></li>
         <li><a href="#shop">店舗情報</a></li>
@@ -567,8 +593,8 @@ footer a{margin:0 .5rem}
         <div class="fold-body">
           <ul>
             <li>オプション（ヒゲカット・ハーブパック等）・イージーシャンプーの料金は<a href="price.html" style="color:var(--orange-d);font-weight:700">料金表</a>に掲載しています。</li>
-            <li>ご利用の際は、期限内の狂犬病・混合ワクチン接種証明書が必要です。（年齢やアレルギーなどにより打てない場合は店舗にご相談ください）</li>
-            <li>駒沢店は完全予約制です。当日のキャンセルや、ご連絡がつかず予約時間を過ぎてしまったなどが多い場合は、キャンセル料を頂くことがございます。</li>
+            <li>ご利用の際は、期限内の狂犬病・混合ワクチン接種証明書が必要です。（接種できない場合の扱いは<a href="#faq" style="color:var(--orange-d);font-weight:700">よくあるご質問</a>をご覧ください）</li>
+            <li>駒沢店は完全予約制です。当日のキャンセルは、ご予約コース料金の100％をキャンセル料として頂いております。</li>
             <li>施術前後のお預かりは行っておりません。</li>
           </ul>
         </div>
@@ -619,6 +645,108 @@ footer a{margin:0 .5rem}
         <p><strong>初めてご利用のお客様へ</strong>　ご来店前にご利用規約をお読みいただくと、当日のカウンセリングがスムーズに進みます。</p>
         <a href="kiyaku.pdf" target="_blank" rel="noopener">ご利用規約を読む（PDF）</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ★よくあるご質問（クリックで開く折りたたみ）★
+       ・1問 ＝ <details class="fold"> から </details> まで
+       ・質問は <b>Q</b> の後ろ、答えは <div class="faq-a-body"> の中を書き換えます
+       ・質問を増やすときは、1問ぶんをコピーして貼り付けてください
+       ・質問を消すときは、<details> から </details> までをまとめて削除してください
+       ============================================================ -->
+  <section id="faq" class="tint">
+    <div class="inner">
+      <span class="en">Q&amp;A</span>
+      <h2 class="sec-title">よくあるご質問</h2>
+      <!-- 全体の開閉バー。質問の数を変えたら「（10問）」の数字も直してください -->
+      <details class="fold faq-outer" id="faq-outer">
+        <summary>質問の一覧を見る（10問）</summary>
+      <div class="faq-list">
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>他のわんちゃんと一緒になりますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>なりません。お預かりは一度に一頭だけなので、他のわんちゃん・ねこちゃんと顔を合わせることはありません。同じご家族の子は、ご希望があれば一緒にお預かりします。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>初めてのトリミングでも大丈夫ですか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>はい、パピーのファーストトリミングも承っています。他の子がいない環境なので、初めての子も比較的落ち着いて過ごしやすいです。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>シニアの子や持病のある子でも受け付けていますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>基本的にお断りはしていません。普段の様子や体調をうかがい、ご相談のうえでお受けしています。まずは<a href="https://lin.ee/X6eWV7C" data-pos="index-faq">LINE</a>でお気軽にご連絡ください。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>ワクチンを接種できない場合は、利用できませんか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>ご利用には、期限内の狂犬病・混合ワクチンの接種証明書が必要です。接種できない場合は、次のとおりです。</p>
+            <ul>
+              <li>アレルギーや年齢などで接種できない場合：獣医師が発行する免除（猶予）の証明書があればご利用いただけます</li>
+              <li>理由なく混合ワクチンを接種していない場合：抗体検査を受けていただき、その証明書をご提出ください</li>
+              <li>理由なく狂犬病ワクチンを接種しておらず、免除の証明書もない場合：お受けできません</li>
+            </ul>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>どんなトリマーが担当しますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>曜日ごとに担当が決まっています。</p>
+            <ul>
+              <li>金・土・日：代表 寺地（トリマー歴15年以上。専門学校の非常勤講師も務めています）</li>
+              <li>火・水・木：トリマー歴8年。フリーランスとして活躍し、専門学校の非常勤講師も務めています</li>
+            </ul>
+            <p>カウンセリングからお帰りまで、その日の担当が一人で通して担当します。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>シャンプーコースとトリミングコースの違いは？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>全身のカットをするかどうかの違いです。どちらのコースにも、足回りのカット・爪切り・足裏のバリカン・肛門腺絞り・耳掃除が含まれます。シャンプーコースでも部分カットはできますが、別途料金がかかります。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>毛玉やもつれがひどい場合はどうなりますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>ブラッシングで取れる範囲は取り除きます。状態によっては、バリカンで短くリセットするご提案をすることがあります。いずれの場合も、別途料金がかかることがあります。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>施術の前後に預かってもらえますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>申し訳ありませんが、施術前後のお預かりは行っていません。次のわんちゃんのご予約があるため、ご予約のお時間とお迎えのお時間へのご協力をお願いしています。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>予約の時間に間に合わない場合は？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>遅れそうなときは、分かった時点でご連絡ください。遅れるお時間に応じて、コースの変更、またはお時間・お日にちの変更をご案内します。お日にちの変更となった場合は、キャンセル料がかかることがあります。</p>
+          </div></div></div>
+        </details>
+
+        <details class="fold">
+          <summary><span class="faq-q"><b>Q</b>キャンセル料はかかりますか？</span></summary>
+          <div class="fold-body"><div class="faq-a"><span class="faq-a-mark">A</span><div class="faq-a-body">
+            <p>当日のキャンセルは、ご予約コース料金の100％をキャンセル料として頂いております。シニアの子や持病のある子の場合は柔軟に対応いたしますので、まずはご連絡ください。</p>
+          </div></div></div>
+        </details>
+
+      <p class="faq-more">ほかにご不明な点は、<a href="https://lin.ee/X6eWV7C" data-pos="index-faq">LINE</a>でお気軽にお問い合わせください。</p>
+      </div>
+      </details>
     </div>
   </section>
 
@@ -840,6 +968,15 @@ footer a{margin:0 .5rem}
   nav.addEventListener('click', function(e){
     if(e.target.tagName === 'A') close();
   });
+
+  // 「Q&A」へのリンクから来たときは、質問の一覧を開いた状態にする
+  function openFaq(){ if(location.hash==='#faq'){ var f=document.getElementById('faq-outer'); if(f) f.open=true; } }
+  window.addEventListener('hashchange', openFaq);
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href="#faq"]');
+    if(a){ var f=document.getElementById('faq-outer'); if(f) f.open=true; }
+  });
+  openFaq();
 
   // お知らせが0件のときは、メニューの「お知らせ」も隠す
   var news = document.getElementById('news');
