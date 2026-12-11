@@ -210,6 +210,7 @@ img.ph-face{border:2px solid #fff;background:none;object-fit:cover;box-shadow:0 
   background:rgba(237,80,40,.06);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;
 }
 @media (max-width:720px){ .tri{grid-template-columns:1fr;gap:1.4rem} }
+video.tri-photo{aspect-ratio:1080/608;object-fit:cover;background:#e9e1d6}
 
 /* price（抜粋版） */
 .price-note{font-size:.85rem;margin-bottom:1.6rem;opacity:.85}
@@ -527,8 +528,8 @@ footer a{margin:0 .5rem}
       <h2 class="sec-title">駒沢店は、スタッフ一人体制です</h2>
       <div class="tri">
         <div class="tri-media">
-          <!-- 写真を差し替えるときは src="salon-trimming.jpg" のファイル名を変えてください -->
-          <img src="salon-trimming.jpg" alt="駒沢店でのトリミングの様子" class="tri-photo" loading="lazy">
+          <!-- 動画を差し替えるときは komazawa-hero.mp4（動画）と komazawa-hero.jpg（止まる端末で出る静止画）を同じ名前で上書きしてください -->
+          <video class="tri-photo" src="komazawa-hero.mp4" poster="komazawa-hero.jpg" width="1080" height="608" autoplay muted loop playsinline preload="metadata" aria-label="駒沢店でのトリミングの様子"></video>
         </div>
         <div class="kodawari">
           <article><span class="num">一、</span><h3>最初から最後まで、一人の担当で</h3><p>1日を通してスタッフ一人体制。同時にお預かりする子がいないので、カウンセリングから仕上げまで、担当が途中で離れることがありません。</p></article>
@@ -1153,6 +1154,10 @@ footer a{margin:0 .5rem}
     }
   }, true);
 })();
+</script>
+<script>
+/* 動きを減らす設定の端末では、動画を止めて静止画のまま見せる */
+(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video.tri-photo').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}}catch(e){}})();
 </script>
 </body>
 </html>
